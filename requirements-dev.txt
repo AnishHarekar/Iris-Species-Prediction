@@ -1,0 +1,4 @@
+-r requirements.txt
+mlflow>=2.15
+matplotlib>=3.8
+pytest>=8

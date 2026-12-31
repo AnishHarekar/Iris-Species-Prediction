@@ -1,0 +1,5 @@
+# Runtime packages for the deployed app (kept small on purpose)
+streamlit>=1.40
+scikit-learn>=1.5
+pandas>=2.0
+joblib>=1.3

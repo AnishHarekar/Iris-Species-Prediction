@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-train:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Tests (includes the model quality gate)
+        run: python -m pytest -v
+
+      - name: Retrain with MLflow tracking
+        run: python train_mlflow.py
+
+      - name: Keep the model and MLflow runs from this build
+        uses: actions/upload-artifact@v4
+        with:
+          name: trained-model-and-mlflow
+          path: |
+            model/
+            mlflow.db
+            mlruns/
